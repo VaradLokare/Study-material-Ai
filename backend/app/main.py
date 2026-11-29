@@ -32,3 +32,7 @@ async def unexpected_error_handler(request: Request, exc: Exception) -> JSONResp
 @app.get("/health", tags=["health"])
 async def health() -> dict[str, str]:
     return {"status": "ok", "environment": settings.app_env}
+
+# Vercel builds the Vite SPA into dist/ and serves it alongside this FastAPI app.
+# API routes above keep precedence; frontend routes fall back to the built index.html.
+app.frontend("/", directory="dist", check_dir=False)
